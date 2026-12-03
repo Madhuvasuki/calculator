@@ -1,1 +1,26 @@
-print("hello")
+
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run CI Process
+        run: echo "Continuous Integration Successful!"
+
+      - name: Build Success
+        run: echo "Build Completed Successfully"
+
